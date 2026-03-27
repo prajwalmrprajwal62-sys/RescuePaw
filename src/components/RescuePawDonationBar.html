@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-nav: #0a0a0a;
+            --bg-stats: #0d1f0d;
+            --accent-green: #00e676;
+            --text-white: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --red-dot: #ff4444;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            font-family: var(--font-sans);
+            color: var(--text-white);
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background-color: var(--bg-nav);
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .paw-circle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 230, 118, 0.3);
+        }
+
+        .paw-circle svg {
+            width: 22px;
+            height: 22px;
+            fill: #000;
+        }
+
+        .live-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--red-dot);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--red-dot);
+        }
+
+        .pulse {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(255, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-white);
+            font-size: 14px;
+            font-weight: 700;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        /* Donation Info Bar */
+        .donation-bar {
+            background-color: var(--bg-stats);
+            backdrop-filter: blur(10px);
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid rgba(0, 230, 118, 0.1);
+        }
+
+        .stats-group {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .donate-cta {
+            background-color: var(--accent-green);
+            color: #000;
+            padding: 8px 24px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .donate-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 30px rgba(0, 230, 118, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .navbar, .donation-bar { padding: 0 20px; }
+            .nav-links, .stat-divider, .stat-item:nth-child(n+2) { display: none; }
+            .live-pill span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="paw-circle">
+                <svg viewBox="0 0 24 24"><path d="M12,2C10.89,2 10,2.89 10,4C10,5.11 10.89,6 12,6C13.11,6 14,5.11 14,4C14,2.89 13.11,2 12,2M7,7C5.89,7 5,7.89 5,9C5,10.11 5.89,11 7,11C8.11,11 9,10.11 9,9C9,7.89 8.11,7 7,7M17,7C15.89,7 15,7.89 15,9C15,10.11 15.89,11 17,11C18.11,11 19,10.11 19,9C19,7.89 18.11,7 17,7M12,11C10.34,11 9,12.34 9,14C9,15.66 10.34,17 12,17C13.66,17 15,15.66 15,14C15,12.34 13.66,11 12,11M12,18C9.79,18 8,19.79 8,22H16C16,19.79 14.21,18 12,18Z"/></svg>
+            </div>
+            <div class="live-pill">
+                <div class="dot pulse"></div>
+                <span>LIVE RESCUE NETWORK ACTIVE</span>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Browse Reports</a></li>
+            <li><a href="#">Clinic Finder</a></li>
+            <li><a href="#">Donations</a></li>
+            <li><a href="#">About</a></li>
+            <li class="theme-toggle">☀️</li>
+        </ul>
+    </nav>
+
+    <!-- Donation Info Bar -->
+    <div class="donation-bar">
+        <div class="stats-group">
+            <div class="stat-item">
+                <div class="dot pulse" style="background-color: var(--accent-green); box-shadow: 0 0 8px var(--accent-green);"></div>
+                <span>💰 ₹2,45,800 Collected</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span>🎯 ₹5,00,000 Goal</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+                <span>🐾 91 Animals Funded</span>
+            </div>
+        </div>
+
+        <a href="#" class="donate-cta">Donate Now</a>
+    </div>
+
+</body>
+</html>

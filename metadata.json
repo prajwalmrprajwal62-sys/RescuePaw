@@ -1,0 +1,7 @@
+{
+  "name": "RescuePaw",
+  "description": "A modern street animal rescue platform connecting users, NGOs, and clinics for real-time reporting, adoption, and care.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
